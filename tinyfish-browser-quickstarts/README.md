@@ -1,11 +1,12 @@
 # TinyFish Browser quickstarts
 
-Connect the browser tools you already use to a TinyFish remote browser. Each example creates a TinyFish Browser session over the REST API, connects to the `cdp_url` it returns over the Chrome DevTools Protocol (CDP), does a small job on https://quotes.toscrape.com, and ends the session.
+Use TinyFish to fetch page content, run a natural-language browser agent with live progress, or create a remote browser session for your own CDP client.
 
 **Live link:** none. These are scripts you run locally.
 
 | Folder | Tool | Tested with |
 |---|---|---|
+| [`tinyfish-agent/`](tinyfish-agent/main.mjs) | TinyFish Fetch, live Agent, and remote Browser CLI | Node.js 18+ |
 | [`playwright-python/`](playwright-python/main.py) | Playwright for Python | playwright 1.65 |
 | [`playwright-node/`](playwright-node/main.mjs) | Playwright for Node.js | playwright-core 1.65 |
 | [`puppeteer/`](puppeteer/main.mjs) | Puppeteer | puppeteer-core 26 |
@@ -53,6 +54,16 @@ Get an API key at https://agent.tinyfish.ai/api-keys, then, from the root of thi
 ```bash
 cd tinyfish-browser-quickstarts
 export TINYFISH_API_KEY=...
+
+# TinyFish tools (no dependencies beyond Node.js 18+)
+# Fetch clean page content.
+node tinyfish-agent/main.mjs fetch https://example.com
+# Run a natural-language browser task; progress and the live-browser URL print as it runs.
+node tinyfish-agent/main.mjs agent https://example.com "Find the page title and summarize the page"
+# Start a remote CDP browser; treat its returned cdp_url like a password.
+node tinyfish-agent/main.mjs browser https://example.com
+# Close the session when finished.
+node tinyfish-agent/main.mjs close <session-id>
 
 # Playwright (Python)
 pip install playwright requests && python playwright-python/main.py
